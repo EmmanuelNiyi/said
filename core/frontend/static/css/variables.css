@@ -1,0 +1,83 @@
+/*
+  variables.css
+  Design tokens for the whole app. Change values here, not in individual
+  stylesheets. Palette is a cool slate/charcoal base with a single calm
+  teal accent — deliberately not the near-black + acid-green combo that
+  shows up by default everywhere, and not a warm/marketing palette either,
+  since this is an internal data tool, not a landing page.
+*/
+
+:root {
+  /* ---- Color: surfaces ---- */
+  --color-bg:            #0F1417;  /* page background */
+  --color-surface:       #171D21;  /* cards, panels */
+  --color-surface-raised:#1E262B;  /* modals, dropdowns, hovered rows */
+  --color-border:        #2A343A;
+  --color-border-strong: #3A464D;
+
+  /* ---- Color: text ---- */
+  --color-text:          #E4E9EB;
+  --color-text-muted:    #8A969C;
+  --color-text-faint:    #5C6A70;
+
+  /* ---- Color: accent (single accent, used with restraint) ---- */
+  --color-accent:        #4FB4A6;
+  --color-accent-strong: #3D9C8F;
+  --color-accent-muted:  rgba(79, 180, 166, 0.14);
+
+  /* ---- Color: semantic ---- */
+  --color-danger:        #D96C6C;
+  --color-danger-muted:  rgba(217, 108, 108, 0.14);
+  --color-warning:       #D9A05B;
+  --color-warning-muted: rgba(217, 160, 91, 0.14);
+  --color-success:       #6FBF8B;
+  --color-success-muted: rgba(111, 191, 139, 0.14);
+
+  /* ---- Type ---- */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs:   0.75rem;   /* 12px — captions, table meta */
+  --text-sm:   0.8125rem; /* 13px — table body, form labels */
+  --text-base: 0.9375rem; /* 15px — default body */
+  --text-md:   1.0625rem; /* 17px — section headers */
+  --text-lg:   1.375rem;  /* 22px — page titles */
+  --text-xl:   1.75rem;   /* 28px — dashboard hero numbers */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+
+  --line-tight: 1.25;
+  --line-normal: 1.5;
+
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* ---- Shadow ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 240px;
+  --navbar-height: 56px;
+
+  /* ---- Motion ---- */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+
+  /* ---- Focus ---- */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+}

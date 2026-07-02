@@ -1,0 +1,56 @@
+<nav class="app-sidebar" aria-label="Primary">
+  <div style="padding: var(--space-5) var(--space-5) var(--space-4);">
+    <strong style="font-size: var(--text-md); letter-spacing: -0.01em;">{% block app_name %}App{% endblock %}</strong>
+  </div>
+
+  <ul style="padding: 0 var(--space-3);">
+    <li>
+      <a href="{% url 'dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+        Dashboard
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'users-list' %}" class="sidebar-link {% if 'users' in request.path %}is-active{% endif %}">
+        Users
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'samples-list' %}" class="sidebar-link {% if 'samples' in request.path %}is-active{% endif %}">
+        Samples
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'locations-list' %}" class="sidebar-link {% if 'locations' in request.path %}is-active{% endif %}">
+        Locations
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'administration' %}" class="sidebar-link {% if 'administration' in request.path %}is-active{% endif %}">
+        Administration
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  .sidebar-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: 2px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .sidebar-link:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .sidebar-link.is-active {
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+</style>

@@ -1,0 +1,85 @@
+<!--
+  Generic modal shell. One instance lives at the bottom of the dashboard
+  layout; any page/module fills it via JS rather than each module
+  defining its own modal markup.
+
+  Usage from a module's JS:
+    Modal.open({ title: "Delete sample?", body: "<p>...</p>", confirmLabel: "Delete", onConfirm: fn })
+-->
+<div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h2 id="app-modal-title"></h2>
+      <button class="btn btn-ghost btn-icon" data-action="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="app-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-action="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="app-modal-confirm"></button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-panel {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header, .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+  }
+  .modal-footer { justify-content: flex-end; gap: var(--space-2); border-top: 1px solid var(--color-border); }
+  .modal-body { padding: 0 var(--space-5) var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted); }
+</style>
+
+<script>
+  const Modal = (() => {
+    const overlay = document.getElementById("app-modal");
+    const titleEl = document.getElementById("app-modal-title");
+    const bodyEl = document.getElementById("app-modal-body");
+    const confirmBtn = document.getElementById("app-modal-confirm");
+
+    let currentOnConfirm = null;
+
+    function open({ title, body, confirmLabel = "Confirm", danger = false, onConfirm }) {
+      titleEl.textContent = title;
+      bodyEl.innerHTML = body;
+      confirmBtn.textContent = confirmLabel;
+      confirmBtn.className = danger ? "btn btn-danger" : "btn btn-primary";
+      currentOnConfirm = onConfirm;
+      overlay.classList.remove("hidden");
+    }
+
+    function close() {
+      overlay.classList.add("hidden");
+      currentOnConfirm = null;
+    }
+
+    overlay?.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    document.querySelector('[data-action="modal-close"]')?.addEventListener("click", close);
+    document.querySelector('[data-action="modal-cancel"]')?.addEventListener("click", close);
+    confirmBtn?.addEventListener("click", async () => {
+      if (currentOnConfirm) await currentOnConfirm();
+      close();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+    return { open, close };
+  })();
+</script>

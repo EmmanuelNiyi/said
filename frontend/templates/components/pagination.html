@@ -1,0 +1,30 @@
+<!--
+  Reusable pagination footer for any list page (Users, Samples, Locations).
+
+  Include with the four context variables a Django view already computes
+  via Paginator: current_page, total_pages, has_previous, has_next.
+
+  {% include "components/pagination.html" with current_page=page_obj.number total_pages=page_obj.paginator.num_pages has_previous=page_obj.has_previous has_next=page_obj.has_next %}
+-->
+<nav class="pagination flex items-center justify-between mt-4" aria-label="Pagination">
+  <span class="text-xs text-faint">Page {{ current_page }} of {{ total_pages }}</span>
+  <div class="flex gap-2">
+    <a
+      href="?{% if has_previous %}page={{ current_page|add:'-1' }}{% else %}#{% endif %}"
+      class="btn btn-secondary btn-sm {% if not has_previous %}is-disabled{% endif %}"
+      {% if not has_previous %}aria-disabled="true" tabindex="-1"{% endif %}
+    >Previous</a>
+    <a
+      href="?{% if has_next %}page={{ current_page|add:'1' }}{% else %}#{% endif %}"
+      class="btn btn-secondary btn-sm {% if not has_next %}is-disabled{% endif %}"
+      {% if not has_next %}aria-disabled="true" tabindex="-1"{% endif %}
+    >Next</a>
+  </div>
+</nav>
+
+<style>
+  .pagination .is-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+</style>

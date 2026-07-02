@@ -1,0 +1,117 @@
+/*
+  layout.css
+  Structural layout only: the dashboard shell (sidebar + navbar + content)
+  and the auth shell (centered card). No component-internal styling here.
+*/
+
+/* ---------- Dashboard shell ---------- */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--navbar-height) 1fr;
+  grid-template-areas:
+    "sidebar navbar"
+    "sidebar content";
+  min-height: 100vh;
+}
+
+.app-navbar {
+  grid-area: navbar;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.app-sidebar {
+  grid-area: sidebar;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.app-content {
+  grid-area: content;
+  padding: var(--space-6);
+  max-width: 1280px;
+  width: 100%;
+}
+
+.app-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-6);
+}
+
+/* Collapse sidebar on narrow viewports — internal tool, but still usable
+   on a tablet at a bench or bedside. */
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 0 1fr;
+  }
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    z-index: 40;
+  }
+  .app-sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  .app-content { padding: var(--space-4); }
+}
+
+/* ---------- Auth shell (login / register / reset) ---------- */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  padding: var(--space-4);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card__header {
+  margin-bottom: var(--space-5);
+}
+
+.auth-card__header h1 {
+  margin-bottom: var(--space-1);
+}
+
+/* ---------- Page header (used inside app-content) ---------- */
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.page-header__title { display: flex; align-items: baseline; gap: var(--space-3); }
+
+/* ---------- Simple card container, used across modules ---------- */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}

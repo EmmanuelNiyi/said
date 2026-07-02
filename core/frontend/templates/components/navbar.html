@@ -1,0 +1,31 @@
+<header class="app-navbar flex items-center justify-between" style="padding: 0 var(--space-5);">
+  <button class="btn btn-ghost btn-icon" data-action="toggle-sidebar" aria-label="Toggle menu" style="display:none;">
+    ☰
+  </button>
+
+  <div class="flex items-center gap-3">
+    {% block navbar_title %}
+    <span class="text-muted text-sm">{% block breadcrumb %}{% endblock %}</span>
+    {% endblock %}
+  </div>
+
+  <div class="flex items-center gap-3">
+    <span class="text-sm">{{ request.user.get_full_name|default:request.user.username }}</span>
+    <button class="btn btn-ghost btn-sm" data-action="logout">Log out</button>
+  </div>
+</header>
+
+<style>
+  /* Small viewport: show the menu toggle, since the sidebar becomes an
+     off-canvas panel at 900px per layout.css */
+  @media (max-width: 900px) {
+    .app-navbar [data-action="toggle-sidebar"] { display: inline-flex !important; }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-action="toggle-sidebar"]')?.addEventListener('click', () => {
+    document.querySelector('.app-sidebar')?.classList.toggle('is-open');
+  });
+</script>
+

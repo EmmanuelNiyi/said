@@ -1,0 +1,76 @@
+{% extends "layouts/auth.html" %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card__header">
+  <h1>Create Account</h1>
+  <p class="text-sm text-muted">Register for access to the lab tracking system.</p>
+</div>
+
+<form id="register-form">
+
+    <div class="field" data-field="username">
+        <label for="reg-username">Username</label>
+        <input type="text" id="reg-username" name="username" required autocomplete="username">
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="email">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" required autocomplete="email">
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="password">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" name="password" required minlength="8" autocomplete="new-password">
+        <div class="field-hint">At least 8 characters.</div>
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="first_name">
+        <label for="reg-first-name">First name</label>
+        <input type="text" id="reg-first-name" name="first_name" autocomplete="given-name">
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="last_name">
+        <label for="reg-last-name">Last name</label>
+        <input type="text" id="reg-last-name" name="last_name" autocomplete="family-name">
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="department">
+        <label for="reg-department">Department</label>
+        <input type="text" id="reg-department" name="department" autocomplete="organization-title">
+        <div class="field-error"></div>
+    </div>
+
+    <div class="field" data-field="phone">
+        <label for="reg-phone">Phone</label>
+        <input type="tel" id="reg-phone" name="phone" autocomplete="tel">
+        <div class="field-error"></div>
+    </div>
+
+    <div
+        id="register-error"
+        class="alert alert-danger"
+        hidden>
+    </div>
+
+    <button
+        id="register-btn"
+        type="submit"
+        class="btn btn-primary btn-block">
+
+        Create Account
+
+    </button>
+
+    <p class="text-sm text-muted mt-4">
+        Already have an account? <a href="/login/">Sign in</a>
+    </p>
+
+</form>
+{% endblock %}
