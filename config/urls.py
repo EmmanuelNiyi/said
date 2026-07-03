@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from laboratory.views import SampleTypeListCreateAPIView, SampleTypeRetrieveUpdateDestroyAPIView, \
+    LocationListCreateAPIView, LocationRetrieveUpdateDestroyAPIView
 from users.views import UserListCreateAPIView, UserRetrieveUpdateDestroyAPIView, LoginAPIView, LogoutAPIView
 
 urlpatterns = [
@@ -24,8 +26,15 @@ urlpatterns = [
 
     path("users/", UserListCreateAPIView.as_view(), name="user-list-create"),
     path("users/<int:pk>/",  UserRetrieveUpdateDestroyAPIView.as_view(), name="user-detail",),
+
     path("auth/login/", LoginAPIView.as_view(), name="login",),
     path("auth/logout/", LogoutAPIView.as_view(), name="logout",),
+
+    path("sample-types/", SampleTypeListCreateAPIView.as_view(), name="sample-type-list-create"),
+    path("sample-types/<int:pk>/", SampleTypeRetrieveUpdateDestroyAPIView.as_view(), name="sample-type-detail"),
+
+    path("locations/", LocationListCreateAPIView.as_view(), name="location-list-create"),
+    path("locations/<int:pk>/", LocationRetrieveUpdateDestroyAPIView.as_view(), name="location-detail"),
 
     path("", include("frontend.urls")),
 ]
