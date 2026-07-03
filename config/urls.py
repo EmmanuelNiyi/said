@@ -18,7 +18,10 @@ from django.contrib import admin
 from django.urls import include, path
 
 from laboratory.views import SampleTypeListCreateAPIView, SampleTypeRetrieveUpdateDestroyAPIView, \
-    LocationListCreateAPIView, LocationRetrieveUpdateDestroyAPIView
+    LocationListCreateAPIView, LocationRetrieveUpdateDestroyAPIView, SampleListCreateAPIView, \
+    SampleRetrieveUpdateDestroyAPIView, ProcessTypeListCreateAPIView, ProcessTypeRetrieveUpdateDestroyAPIView, \
+    ProcessListCreateAPIView, ProcessRetrieveUpdateDestroyAPIView, SampleMovementListCreateAPIView, \
+    SampleMovementRetrieveAPIView
 from users.views import UserListCreateAPIView, UserRetrieveUpdateDestroyAPIView, LoginAPIView, LogoutAPIView
 
 urlpatterns = [
@@ -35,6 +38,19 @@ urlpatterns = [
 
     path("locations/", LocationListCreateAPIView.as_view(), name="location-list-create"),
     path("locations/<int:pk>/", LocationRetrieveUpdateDestroyAPIView.as_view(), name="location-detail"),
+
+    path("samples/", SampleListCreateAPIView.as_view(), name="sample-list-create"),
+    path("samples/<int:pk>/", SampleRetrieveUpdateDestroyAPIView.as_view(), name="sample-detail"),
+
+
+    path("process-types/", ProcessTypeListCreateAPIView.as_view(), name="process-type-list-create"),
+    path("process-types/<int:pk>/", ProcessTypeRetrieveUpdateDestroyAPIView.as_view(), name="process-type-detail"),
+
+    path("processes/", ProcessListCreateAPIView.as_view(), name="process-list-create"),
+    path("processes/<int:pk>/", ProcessRetrieveUpdateDestroyAPIView.as_view(), name="process-detail"),
+
+    path("sample-movements/", SampleMovementListCreateAPIView.as_view(), name="sample-movement-list-create"),
+    path("sample-movements/<int:pk>/", SampleMovementRetrieveAPIView.as_view(), name="sample-movement-detail"),
 
     path("", include("frontend.urls")),
 ]

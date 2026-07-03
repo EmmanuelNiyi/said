@@ -77,6 +77,13 @@ class Sample(TimeStampedModel):
         on_delete=models.PROTECT,
         related_name="derived_samples"
     )
+    source_process = models.ForeignKey(
+        "Process",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="created_samples",
+    )
 
     current_location = models.ForeignKey(
         Location,
@@ -94,6 +101,7 @@ class Sample(TimeStampedModel):
 
     received_at = models.DateTimeField()
 
+
     received_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
@@ -105,7 +113,6 @@ class Sample(TimeStampedModel):
 
     def __str__(self):
         return self.sample_code
-
 
 
 class ProcessType(TimeStampedModel):
@@ -122,7 +129,6 @@ class ProcessType(TimeStampedModel):
 
 
 class Process(TimeStampedModel):
-
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"
         IN_PROGRESS = "IN_PROGRESS", "In Progress"
@@ -168,14 +174,14 @@ class Process(TimeStampedModel):
         blank=True
     )
 
+    is_splitting = models.BooleanField(default=False)
+
     notes = models.TextField(blank=True)
 
     metadata = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["started_at"]
-
-
 
 
 class SampleMovement(models.Model):
