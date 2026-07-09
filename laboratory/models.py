@@ -9,6 +9,9 @@ from core.models import TimeStampedModel
 class SampleType(TimeStampedModel):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
+    default_process_chain = models.ForeignKey(
+        "ProcessChain", null=True, blank=True, on_delete=models.SET_NULL, related_name="default_for_sample_types"
+    )
 
     class Meta:
         ordering = ["name"]
@@ -58,55 +61,23 @@ class Sample(TimeStampedModel):
         REPORTED = "REPORTED", "Reported"
         DISPOSED = "DISPOSED", "Disposed"
 
-    sample_code = models.CharField(
-        max_length=100,
-        unique=True,
-        db_index=True
-    )
+    sample_code = models.CharField(max_length=100, unique=True,db_index=True)
 
-    sample_type = models.ForeignKey(
-        SampleType,
-        on_delete=models.PROTECT,
-        related_name="samples"
-    )
+    sample_type = models.ForeignKey(SampleType, on_delete=models.PROTECT, related_name="samples")
+    parent_sample = models.ForeignKey("self", null=True, blank=True, on_delete=models.PROTECT,
+                                      related_name="derived_samples")
+    source_process = models.ForeignKey("Process", null=True, blank=True, on_delete=models.SET_NULL,
+                                       related_name="created_samples")
 
-    parent_sample = models.ForeignKey(
-        "self",
-        null=True,
-        blank=True,
-        on_delete=models.PROTECT,
-        related_name="derived_samples"
-    )
-    source_process = models.ForeignKey(
-        "Process",
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="created_samples",
-    )
+    current_location = models.ForeignKey(Location, on_delete=models.PROTECT, related_name="samples")
 
-    current_location = models.ForeignKey(
-        Location,
-        on_delete=models.PROTECT,
-        related_name="samples"
-    )
-
-    current_status = models.CharField(
-        max_length=30,
-        choices=Status.choices,
-        default=Status.RECEIVED
-    )
-
+    current_status = models.CharField(max_length=30, choices=Status.choices, default=Status.RECEIVED)
     metadata = models.JSONField(default=dict, blank=True)
 
     received_at = models.DateTimeField()
+    received_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="received_samples")
 
-
-    received_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.PROTECT,
-        related_name="received_samples"
-    )
+    process_chain = models.ForeignKey("ProcessChain", null=True, blank=True, on_delete=models.SET_NULL, related_name="samples")
 
     class Meta:
         ordering = ["-created_at"]
@@ -135,53 +106,48 @@ class Process(TimeStampedModel):
         COMPLETED = "COMPLETED", "Completed"
         CANCELLED = "CANCELLED", "Cancelled"
 
-    sample = models.ForeignKey(
-        Sample,
-        on_delete=models.CASCADE,
-        related_name="processes"
-    )
-
-    process_type = models.ForeignKey(
-        ProcessType,
-        on_delete=models.PROTECT,
-        related_name="processes"
-    )
-
+    sample = models.ForeignKey(Sample, on_delete=models.CASCADE, related_name="processes")
+    process_type = models.ForeignKey(ProcessType, on_delete=models.PROTECT, related_name="processes")
     performed_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.PROTECT,
-        related_name="performed_processes"
-    )
-
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="performed_processes")
     approved_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        null=True,
-        blank=True,
-        on_delete=models.PROTECT,
-        related_name="approved_processes"
-    )
-
-    status = models.CharField(
-        max_length=30,
-        choices=Status.choices,
-        default=Status.PENDING
-    )
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name="approved_processes")
+    status = models.CharField(max_length=30, choices=Status.choices, default=Status.PENDING)
 
     started_at = models.DateTimeField()
-
-    completed_at = models.DateTimeField(
-        null=True,
-        blank=True
-    )
-
+    completed_at = models.DateTimeField(null=True, blank=True)
     is_splitting = models.BooleanField(default=False)
 
     notes = models.TextField(blank=True)
 
     metadata = models.JSONField(default=dict, blank=True)
 
+    chain_step = models.ForeignKey("ProcessChainStep", null=True, blank=True, on_delete=models.PROTECT, related_name="processes")
+
     class Meta:
         ordering = ["started_at"]
+
+
+class ProcessChain(TimeStampedModel):
+    name = models.CharField(max_length=150, unique=True)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    expected_total_days = models.PositiveIntegerField(null=True, blank=True)  # whole-chain SLA
+
+
+class ProcessChainStep(TimeStampedModel):
+    chain = models.ForeignKey(ProcessChain, on_delete=models.CASCADE, related_name="steps")
+    process_type = models.ForeignKey(ProcessType, on_delete=models.PROTECT, related_name="chain_steps")
+    sequence_order = models.PositiveIntegerField()
+    expected_days = models.PositiveIntegerField(null=True, blank=True)
+    is_required = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["sequence_order"]
+        constraints = [
+            models.UniqueConstraint(fields=["chain", "sequence_order"], name="unique_step_order_per_chain"),
+            models.UniqueConstraint(fields=["chain", "process_type"], name="unique_process_type_per_chain"),
+        ]
 
 
 class SampleMovement(models.Model):

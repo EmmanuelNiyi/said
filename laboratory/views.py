@@ -1,13 +1,16 @@
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from laboratory.serializers import LocationSerializer, LocationCreateSerializer, LocationUpdateSerializer, \
+from laboratory.serializers.serializers import LocationSerializer, LocationCreateSerializer, LocationUpdateSerializer, \
     SampleTypeSerializer, SampleTypeCreateSerializer, SampleTypeUpdateSerializer, SampleCreateSerializer, \
     SampleSerializer, SampleUpdateSerializer, ProcessTypeCreateSerializer, ProcessTypeSerializer, \
     ProcessTypeUpdateSerializer, ProcessSerializer, ProcessCreateSerializer, ProcessUpdateSerializer, \
     SampleMovementSerializer, SampleMovementCreateSerializer
-from laboratory.services import LocationService, SampleTypeService, SampleService, ProcessTypeService, ProcessService, \
+from laboratory.serializers.process import ProcessChainSerializer, ProcessChainCreateSerializer, \
+    ProcessChainUpdateSerializer, ProcessChainStepSerializer
+from laboratory.services.services import LocationService, SampleTypeService, SampleService, ProcessTypeService, ProcessService, \
     SampleMovementService
+from laboratory.services.process import ProcessChainService, ProcessChainStepService
 
 
 class SampleTypeListCreateAPIView(APIView):
@@ -314,3 +317,99 @@ class SampleMovementRetrieveAPIView(APIView):
         movement = SampleMovementService.get_movement_by_id(movement_id=pk)
         serializer = SampleMovementSerializer(movement)
         return Response(serializer.data)
+
+
+class ProcessChainListCreateAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        chains = ProcessChainService.get_all_chains()
+        serializer = ProcessChainSerializer(chains, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = ProcessChainCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        chain = ProcessChainService.create_chain(
+            validated_data=serializer.validated_data
+        )
+
+        return Response(
+            ProcessChainSerializer(chain).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class ProcessChainRetrieveUpdateDestroyAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request, pk):
+        chain = ProcessChainService.get_chain_by_id(chain_id=pk)
+        serializer = ProcessChainSerializer(chain)
+        return Response(serializer.data)
+
+    def patch(self, request, pk):
+        chain = ProcessChainService.get_chain_by_id(chain_id=pk)
+
+        serializer = ProcessChainUpdateSerializer(chain, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+
+        chain = ProcessChainService.update_chain(
+            chain=chain, validated_data=serializer.validated_data
+        )
+
+        return Response(ProcessChainSerializer(chain).data)
+
+    def delete(self, request, pk):
+        chain = ProcessChainService.get_chain_by_id(chain_id=pk)
+        ProcessChainService.delete_chain(chain=chain)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ProcessChainStepListCreateAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        steps = ProcessChainStepService.get_all_steps()
+        serializer = ProcessChainStepSerializer(steps, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = ProcessChainStepSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        step = ProcessChainStepService.create_step(
+            validated_data=serializer.validated_data
+        )
+
+        return Response(
+            ProcessChainStepSerializer(step).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class ProcessChainStepRetrieveUpdateDestroyAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request, pk):
+        step = ProcessChainStepService.get_step_by_id(step_id=pk)
+        serializer = ProcessChainStepSerializer(step)
+        return Response(serializer.data)
+
+    def patch(self, request, pk):
+        step = ProcessChainStepService.get_step_by_id(step_id=pk)
+
+        serializer = ProcessChainStepSerializer(step, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+
+        step = ProcessChainStepService.update_step(
+            step=step, validated_data=serializer.validated_data
+        )
+
+        return Response(ProcessChainStepSerializer(step).data)
+
+    def delete(self, request, pk):
+        step = ProcessChainStepService.get_step_by_id(step_id=pk)
+        ProcessChainStepService.delete_step(step=step)
+        return Response(status=status.HTTP_204_NO_CONTENT)

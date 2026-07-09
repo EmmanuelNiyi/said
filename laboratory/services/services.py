@@ -93,6 +93,10 @@ class SampleService:
 
     @staticmethod
     def create_sample(validated_data):
+        if "process_chain" not in validated_data or validated_data.get("process_chain") is None:
+            sample_type = validated_data["sample_type"]
+            validated_data["process_chain"] = sample_type.default_process_chain
+
         return Sample.objects.create(**validated_data)
 
     @staticmethod

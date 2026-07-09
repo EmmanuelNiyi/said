@@ -78,16 +78,11 @@ class SampleCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sample
         fields = [
-            "sample_code",
-            "sample_type",
-            "parent_sample",
-            "current_location",
-            "current_status",
-            "metadata",
-            "received_at",
-            "received_by",
-            "source_process",
+            "sample_code", "sample_type", "parent_sample", "current_location",
+            "current_status", "metadata", "received_at", "received_by",
+            "process_chain",
         ]
+        extra_kwargs = {"process_chain": {"required": False}}
 
 
 class SampleUpdateSerializer(serializers.ModelSerializer):
