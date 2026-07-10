@@ -58,5 +58,47 @@ const Utils = (() => {
     return Array.from(scope.querySelectorAll(selector));
   }
 
-  return { debounce, escapeHtml, formatDate, getQueryParams, setQueryParams, qs, qsa };
+  // Clears any field-level errors from a previous submit attempt. `form`
+  // must use the same [data-field] wrapper convention as applyFieldErrors.
+  function clearFieldErrors(form) {
+    qsa(".field.has-error", form).forEach((field) => {
+      field.classList.remove("has-error");
+      const errorEl = qs(".field-error", field);
+      if (errorEl) errorEl.textContent = "";
+    });
+  }
+
+  // Maps a DRF validation error body ({ field: ["msg", ...], ... }) onto the
+  // matching [data-field] wrappers. Anything that doesn't match a known field
+  // (non_field_errors, detail, etc.) is joined into the fallback banner.
+  function applyFieldErrors(form, errorData, fallbackBox) {
+    const fallbackMessages = [];
+
+    Object.entries(errorData || {}).forEach(([key, messages]) => {
+      const text = Array.isArray(messages) ? messages.join(" ") : String(messages);
+      const field = qs(`[data-field="${key}"]`, form);
+
+      if (field) {
+        field.classList.add("has-error");
+        const errorEl = qs(".field-error", field);
+        if (errorEl) errorEl.textContent = text;
+      } else {
+        fallbackMessages.push(text);
+      }
+    });
+
+    if (fallbackBox) {
+      if (fallbackMessages.length) {
+        fallbackBox.textContent = fallbackMessages.join(" ");
+        fallbackBox.hidden = false;
+      } else {
+        fallbackBox.hidden = true;
+      }
+    }
+  }
+
+  return {
+    debounce, escapeHtml, formatDate, getQueryParams, setQueryParams, qs, qsa,
+    clearFieldErrors, applyFieldErrors,
+  };
 })();

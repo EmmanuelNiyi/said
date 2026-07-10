@@ -3,7 +3,25 @@
 {% block body %}
 <div class="app-shell">
   {% include "components/sidebar.html" %}
-  {% include "components/navbar.html" %}
+
+  <header class="app-navbar">
+    <button class="btn btn-ghost btn-icon" data-action="toggle-sidebar" aria-label="Toggle menu" style="display:none;">
+      ☰
+    </button>
+
+    <div class="navbar-heading">
+      <div class="navbar-heading__crumb">{% block breadcrumb %}{% endblock %}</div>
+      <div class="navbar-heading__title">{% block page_title %}{% endblock %}</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="navbar-actions">
+        {% block page_actions %}{% endblock %}
+      </div>
+      <span class="text-sm text-muted" style="white-space: nowrap;">{{ request.user.get_full_name|default:request.user.username }}</span>
+      <button class="btn btn-ghost btn-sm" data-action="logout">Log out</button>
+    </div>
+  </header>
 
   <main class="app-content">
     {% block page_content %}{% endblock %}
@@ -11,4 +29,21 @@
 </div>
 {% include "components/footer.html" %}
 {% include "components/modal.html" %}
+
+<style>
+  /* Small viewport: show the menu toggle, since the sidebar becomes an
+     off-canvas panel at 900px per layout.css */
+  @media (max-width: 900px) {
+    .app-navbar [data-action="toggle-sidebar"] { display: inline-flex !important; }
+  }
+</style>
+{% endblock %}
+
+{% block app_scripts %}
+<script>
+  Router.requireAuth();
+  document.querySelector('[data-action="toggle-sidebar"]')?.addEventListener('click', () => {
+    document.querySelector('.app-sidebar')?.classList.toggle('is-open');
+  });
+</script>
 {% endblock %}

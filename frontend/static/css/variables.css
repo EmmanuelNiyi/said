@@ -2,38 +2,37 @@
   variables.css
   Design tokens for the whole app. Change values here, not in individual
   stylesheets. Light mode is the default: clean, clinical, high-contrast,
-  easy to scan for lab/clinical staff. Palette is a cool off-white/slate
-  base with a single calm teal accent. Every color used anywhere in the
+  easy to scan for lab/clinical staff. Every color used anywhere in the
   app must come from a token here — never hardcode hex/rgb in component
   rules, so a future dark mode (or toggle) is a palette swap, not a rewrite.
 */
 
 :root {
   /* ---- Color: surfaces ---- */
-  --color-bg:            #F5F7F8;  /* page background */
+  --color-bg:            #F5F6F8;  /* page background */
   --color-surface:       #FFFFFF;  /* cards, panels */
-  --color-surface-raised:#EEF2F3;  /* modals, dropdowns, hovered rows, table headers */
-  --color-border:        #E1E6E8;
-  --color-border-strong: #C7CFD3;
+  --color-surface-raised:#FBFBFC;  /* modals, dropdowns, hovered rows, table headers */
+  --color-border:        #E1E5EA;
+  --color-border-strong: #CBD2D9;
 
   /* ---- Color: text ---- */
-  --color-text:          #1B2226;
-  --color-text-muted:    #5B6870;
-  --color-text-faint:    #8B979D;
+  --color-text:          #1B2430;
+  --color-text-muted:    #5B6673;
+  --color-text-faint:    #8A93A0;
 
   /* ---- Color: accent (single accent, used with restraint) ---- */
-  --color-accent:        #2F8F82;
-  --color-accent-strong: #24766B;
-  --color-accent-muted:  rgba(47, 143, 130, 0.10);
+  --color-accent:        #2E5FDB;
+  --color-accent-strong: #1E44AE;
+  --color-accent-muted:  #EAF0FD;
   --color-accent-contrast: #FFFFFF; /* text/icon color on accent-filled surfaces */
 
   /* ---- Color: semantic ---- */
-  --color-danger:        #C0392B;
-  --color-danger-muted:  rgba(192, 57, 43, 0.10);
-  --color-warning:       #B7791F;
-  --color-warning-muted: rgba(183, 121, 31, 0.10);
-  --color-success:       #2F855A;
-  --color-success-muted: rgba(47, 133, 90, 0.10);
+  --color-danger:        #A02F1F;
+  --color-danger-muted:  #FAE4E1;
+  --color-warning:       #8A5A0C;
+  --color-warning-muted: #FDF0DA;
+  --color-success:       #1E6B36;
+  --color-success-muted: #E1F1E4;
 
   /* ---- Color: status (sample/process state — reused across tables,
        badges, timelines; kept as separate tokens from --color-* above so
@@ -45,10 +44,33 @@
   --status-danger:        var(--color-danger);
   --status-danger-muted:  var(--color-danger-muted);
   --status-neutral:       var(--color-text-muted);
-  --status-neutral-muted: var(--color-surface-raised);
+  --status-neutral-muted: #EAEBED;
+
+  /* ---- Color: Admin zone (visually distinct from Operations nav —
+       gold/olive so configuration screens never get mistaken for
+       day-to-day work) ---- */
+  --color-admin-bg:      #F3F1EC;
+  --color-admin-accent:  #8A6D1E;
+  --color-admin-border:  #E4DFD3;
+  --color-admin-active-bg: #EFE9D8;
+  --color-admin-active-text: #6B5416;
+  --color-admin-hover-bg: #F7F4EC;
+
+  /* ---- Color: schedule badges (chain-progress timing, distinct from
+       generic success/warning/danger since "on track" isn't the same
+       signal as "operation succeeded") ---- */
+  --color-sched-on-track:      #2A6E8F;
+  --color-sched-on-track-bg:   #F0F8FB;
+  --color-sched-on-track-border: #C9E1EC;
+  --color-sched-approaching:      #946A1F;
+  --color-sched-approaching-bg:   #FBF5E9;
+  --color-sched-approaching-border: #EED9AE;
+  --color-sched-behind:      #9E2E44;
+  --color-sched-behind-bg:   #FCF0F3;
+  --color-sched-behind-border: #F0C8D2;
 
   /* ---- Color: overlay ---- */
-  --overlay-bg: rgba(27, 34, 38, 0.5);
+  --overlay-bg: rgba(27, 36, 48, 0.5);
 
   /* ---- Type ---- */
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,9 +78,9 @@
 
   --text-xs:   0.75rem;   /* 12px — captions, table meta */
   --text-sm:   0.8125rem; /* 13px — table body, form labels */
-  --text-base: 0.9375rem; /* 15px — default body */
+  --text-base: 0.875rem;  /* 14px — default body */
   --text-md:   1.0625rem; /* 17px — section headers */
-  --text-lg:   1.375rem;  /* 22px — page titles */
+  --text-lg:   1.25rem;   /* 20px — page titles */
   --text-xl:   1.75rem;   /* 28px — dashboard hero numbers */
 
   --weight-regular: 400;
@@ -80,16 +102,16 @@
   /* ---- Radius ---- */
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 8px;
 
   /* ---- Shadow ---- */
-  --shadow-sm: 0 1px 2px rgba(27, 34, 38, 0.06);
-  --shadow-md: 0 4px 16px rgba(27, 34, 38, 0.08);
-  --shadow-lg: 0 12px 40px rgba(27, 34, 38, 0.14);
+  --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.06);
+  --shadow-md: 0 4px 16px rgba(27, 36, 48, 0.08);
+  --shadow-lg: 0 12px 40px rgba(27, 36, 48, 0.14);
 
   /* ---- Layout ---- */
-  --sidebar-width: 240px;
-  --navbar-height: 56px;
+  --sidebar-width: 232px;
+  --navbar-height: 64px;
 
   /* ---- Motion ---- */
   --transition-fast: 120ms ease;

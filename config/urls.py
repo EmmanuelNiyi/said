@@ -22,7 +22,8 @@ from laboratory.views import SampleTypeListCreateAPIView, SampleTypeRetrieveUpda
     SampleRetrieveUpdateDestroyAPIView, ProcessTypeListCreateAPIView, ProcessTypeRetrieveUpdateDestroyAPIView, \
     ProcessListCreateAPIView, ProcessRetrieveUpdateDestroyAPIView, SampleMovementListCreateAPIView, \
     SampleMovementRetrieveAPIView, ProcessChainListCreateAPIView, ProcessChainRetrieveUpdateDestroyAPIView, \
-    ProcessChainStepListCreateAPIView, ProcessChainStepRetrieveUpdateDestroyAPIView
+    ProcessChainStepListCreateAPIView, ProcessChainStepRetrieveUpdateDestroyAPIView, SampleBehindScheduleAPIView, \
+    SampleProgressAPIView
 from users.views import UserListCreateAPIView, UserRetrieveUpdateDestroyAPIView, LoginAPIView, LogoutAPIView
 
 urlpatterns = [
@@ -59,6 +60,9 @@ urlpatterns = [
 
     path("process-chain-steps/", ProcessChainStepListCreateAPIView.as_view(), name="process-chain-step-list-create"),
     path("process-chain-steps/<int:pk>/", ProcessChainStepRetrieveUpdateDestroyAPIView.as_view(), name="process-chain-step-detail"),
+    
+    path("samples/behind-schedule/", SampleBehindScheduleAPIView.as_view(), name="sample-behind-schedule"),
+    path("samples/<int:pk>/progress/", SampleProgressAPIView.as_view(), name="sample-progress"),
 
     path("", include("frontend.urls")),
 ]

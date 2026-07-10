@@ -45,6 +45,13 @@ const AppConfig = {
         // Sample Movement
         SAMPLE_MOVEMENTS: "/sample-movements/",
 
+        // Process Chains & Steps
+        PROCESS_CHAINS: "/process-chains/",
+        PROCESS_CHAIN_STEPS: "/process-chain-steps/",
+
+        // Sample progress / schedule
+        SAMPLE_BEHIND_SCHEDULE: "/samples/behind-schedule/",
+
         // Attachments
         ATTACHMENTS: "/attachments/",
 

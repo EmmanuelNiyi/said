@@ -10,6 +10,7 @@ class SampleTypeSerializer(serializers.ModelSerializer):
             "id",
             "name",
             "description",
+            "default_process_chain",
             "created_at",
             "updated_at",
         ]
@@ -18,13 +19,13 @@ class SampleTypeSerializer(serializers.ModelSerializer):
 class SampleTypeCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = SampleType
-        fields = ["name", "description",]
+        fields = ["name", "description", "default_process_chain",]
 
 
 class SampleTypeUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = SampleType
-        fields = ["name", "description"]
+        fields = ["name", "description", "default_process_chain"]
         extra_kwargs = {field: {"required": False} for field in fields}
 
 

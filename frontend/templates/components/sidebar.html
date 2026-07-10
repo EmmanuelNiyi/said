@@ -1,38 +1,70 @@
 <nav class="app-sidebar" aria-label="Primary">
-  <div style="padding: var(--space-5) var(--space-5) var(--space-4);">
-    <strong style="font-size: var(--text-md); letter-spacing: -0.01em;">{% block app_name %}App{% endblock %}</strong>
+  <div style="padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid var(--color-border);">
+    <strong style="font-size: var(--text-sm); letter-spacing: 0.2px;">{% block app_name %}LabTrack{% endblock %}</strong>
+    <div class="text-xs text-faint" style="margin-top: 2px; text-transform: uppercase; letter-spacing: 0.6px;">Sample Management</div>
   </div>
 
-  <ul style="padding: 0 var(--space-3);">
-    <li>
-      <a href="{% url 'dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
-        Dashboard
-      </a>
-    </li>
-    <li>
-      <a href="{% url 'users-list' %}" class="sidebar-link {% if 'users' in request.path %}is-active{% endif %}">
-        Users
-      </a>
-    </li>
-    <li>
-      <a href="{% url 'samples-list' %}" class="sidebar-link {% if 'samples' in request.path %}is-active{% endif %}">
-        Samples
-      </a>
-    </li>
-    <li>
-      <a href="{% url 'locations-list' %}" class="sidebar-link {% if 'locations' in request.path %}is-active{% endif %}">
-        Locations
-      </a>
-    </li>
-    <li>
-      <a href="{% url 'administration' %}" class="sidebar-link {% if 'administration' in request.path %}is-active{% endif %}">
-        Administration
-      </a>
-    </li>
-  </ul>
+  <div style="flex: 1; overflow-y: auto; padding: var(--space-3) 0;">
+    <ul style="padding: 0 var(--space-3); margin-bottom: var(--space-2);">
+      <li>
+        <a href="{% url 'dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'samples-list' %}" class="sidebar-link {% if 'samples' in request.path %}is-active{% endif %}">
+          Samples
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'processes-list' %}" class="sidebar-link {% if 'processes' in request.path %}is-active{% endif %}">
+          Processes
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'movements-list' %}" class="sidebar-link {% if 'movements' in request.path %}is-active{% endif %}">
+          Movements
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'locations-list' %}" class="sidebar-link {% if request.resolver_match.url_name == 'locations-list' %}is-active{% endif %}">
+          Locations
+        </a>
+      </li>
+    </ul>
+
+    <div class="admin-zone" style="padding: 0 var(--space-3);">
+      <div style="margin: var(--space-2) var(--space-1) var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--color-border); font-size: var(--text-xs); font-weight: 600; color: var(--color-admin-accent); text-transform: uppercase; letter-spacing: 0.6px; padding-left: var(--space-2);">
+        Admin
+      </div>
+      <ul>
+        <li>
+          <a href="{% url 'admin-sample-types' %}" class="sidebar-link admin-link {% if request.resolver_match.url_name == 'admin-sample-types' %}is-active{% endif %}">
+            Sample Types
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin-process-types' %}" class="sidebar-link admin-link {% if request.resolver_match.url_name == 'admin-process-types' %}is-active{% endif %}">
+            Process Types
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin-chains' %}" class="sidebar-link admin-link {% if request.resolver_match.url_name == 'admin-chains' %}is-active{% endif %}">
+            Process Chains &amp; Steps
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin-locations' %}" class="sidebar-link admin-link {% if request.resolver_match.url_name == 'admin-locations' %}is-active{% endif %}">
+            Locations
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </nav>
 
 <style>
+  .app-sidebar { display: flex; flex-direction: column; }
   .sidebar-link {
     display: block;
     padding: var(--space-2) var(--space-3);
@@ -41,6 +73,7 @@
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
+    border-left: 2px solid transparent;
     transition: background var(--transition-fast), color var(--transition-fast);
   }
   .sidebar-link:hover {
@@ -50,7 +83,15 @@
   }
   .sidebar-link.is-active {
     background: var(--color-accent-muted);
-    color: var(--color-accent);
-    box-shadow: inset 3px 0 0 var(--color-accent);
+    color: var(--color-accent-strong);
+    font-weight: var(--weight-semibold);
+    border-left-color: var(--color-accent);
+  }
+  .admin-link:hover { background: var(--color-admin-hover-bg); color: var(--color-text); }
+  .admin-link.is-active {
+    background: var(--color-admin-active-bg);
+    color: var(--color-admin-active-text);
+    font-weight: var(--weight-semibold);
+    border-left-color: var(--color-admin-accent);
   }
 </style>

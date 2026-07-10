@@ -8,7 +8,9 @@ from laboratory.serializers.serializers import LocationSerializer, LocationCreat
     SampleMovementSerializer, SampleMovementCreateSerializer
 from laboratory.serializers.process import ProcessChainSerializer, ProcessChainCreateSerializer, \
     ProcessChainUpdateSerializer, ProcessChainStepSerializer
-from laboratory.services.services import LocationService, SampleTypeService, SampleService, ProcessTypeService, ProcessService, \
+from laboratory.services.sample import SampleProgressSelector
+from laboratory.services.services import LocationService, SampleTypeService, SampleService, ProcessTypeService, \
+    ProcessService, \
     SampleMovementService
 from laboratory.services.process import ProcessChainService, ProcessChainStepService
 
@@ -413,3 +415,25 @@ class ProcessChainStepRetrieveUpdateDestroyAPIView(APIView):
         step = ProcessChainStepService.get_step_by_id(step_id=pk)
         ProcessChainStepService.delete_step(step=step)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class SampleProgressAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request, pk):
+        sample = SampleService.get_sample_by_id(sample_id=pk)
+        progress = SampleProgressSelector.get_progress(sample)
+        return Response(progress)
+
+
+class SampleBehindScheduleAPIView(APIView):
+    # permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        results = SampleProgressSelector.get_samples_behind_schedule()
+
+        data = [
+            {**SampleSerializer(sample).data, "progress": progress}
+            for sample, progress in results
+        ]
+        return Response(data)

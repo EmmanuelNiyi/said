@@ -6,12 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}App{% endblock %}</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="{% static 'css/variables.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/layout.css' %}">
   <link rel="stylesheet" href="{% static 'css/buttons.css' %}">
   <link rel="stylesheet" href="{% static 'css/forms.css' %}">
   <link rel="stylesheet" href="{% static 'css/tables.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -24,7 +29,14 @@
   <script src="{% static 'js/api.js' %}"></script>
   <script src="{% static 'js/auth.js' %}"></script>
   <script src="{% static 'js/router.js' %}"></script>
+  <script src="{% static 'js/lookups.js' %}"></script>
+  <script src="{% static 'js/badges.js' %}"></script>
+  <script src="{% static 'js/location-tree.js' %}"></script>
+  <script src="{% static 'js/timeline.js' %}"></script>
+  <script src="{% static 'js/searchable-select.js' %}"></script>
+  <script src="{% static 'js/metadata-editor.js' %}"></script>
 
+  {% block app_scripts %}{% endblock %}
 {% block extra_js %}{% endblock %}
 </body>
 </html>

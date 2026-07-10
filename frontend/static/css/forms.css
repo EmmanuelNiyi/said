@@ -16,12 +16,16 @@
 
 .field input,
 .field select,
-.field textarea {
+.field textarea,
+.form-row input,
+.form-row select,
+.form-row textarea {
   width: 100%;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
   color: var(--color-text);
   transition: border-color var(--transition-fast);
 }
@@ -51,7 +55,10 @@
 
 .field.has-error input,
 .field.has-error select,
-.field.has-error textarea {
+.field.has-error textarea,
+.formfield.has-error input,
+.formfield.has-error select,
+.formfield.has-error textarea {
   border-color: var(--color-danger);
 }
 
@@ -89,4 +96,66 @@
   background: var(--status-success-muted);
   color: var(--status-success);
   border: 1px solid var(--status-success-muted);
+}
+
+.search-input { width: 220px; }
+.actions-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+
+/* ---------- Dense grid forms (Register Sample, Log Process/Movement,
+   Admin edit forms) — a denser 2-column layout on top of .field ---------- */
+
+.formcard {
+  padding: var(--space-6);
+  max-width: 760px;
+}
+
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-5);
+}
+
+@media (max-width: 700px) {
+  .formgrid { grid-template-columns: 1fr; }
+}
+
+.formfield {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.formfield.full { grid-column: 1 / -1; }
+
+.flabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.fhint {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+.fieldset-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  margin: var(--space-6) 0 var(--space-1);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.divider-line {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-6) 0;
+}
+
+.readonly-box {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }

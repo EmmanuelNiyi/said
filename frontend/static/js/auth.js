@@ -10,44 +10,6 @@ const Auth = (() => {
     return Boolean(AppStorage.get(AppConfig.STORAGE_KEYS.ACCESS_TOKEN));
   }
 
-  // Clears any field-level errors from a previous submit attempt.
-  function clearFieldErrors(form) {
-    Utils.qsa(".field.has-error", form).forEach((field) => {
-      field.classList.remove("has-error");
-      const errorEl = Utils.qs(".field-error", field);
-      if (errorEl) errorEl.textContent = "";
-    });
-  }
-
-  // Maps a DRF validation error body ({ field: ["msg", ...], ... }) onto the
-  // matching [data-field] wrappers. Anything that doesn't match a known field
-  // (non_field_errors, detail, etc.) is joined into the fallback banner.
-  function applyFieldErrors(form, errorData, fallbackBox) {
-    const fallbackMessages = [];
-
-    Object.entries(errorData || {}).forEach(([key, messages]) => {
-      const text = Array.isArray(messages) ? messages.join(" ") : String(messages);
-      const field = Utils.qs(`[data-field="${key}"]`, form);
-
-      if (field) {
-        field.classList.add("has-error");
-        const errorEl = Utils.qs(".field-error", field);
-        if (errorEl) errorEl.textContent = text;
-      } else {
-        fallbackMessages.push(text);
-      }
-    });
-
-    if (fallbackBox) {
-      if (fallbackMessages.length) {
-        fallbackBox.textContent = fallbackMessages.join(" ");
-        fallbackBox.hidden = false;
-      } else {
-        fallbackBox.hidden = true;
-      }
-    }
-  }
-
   function bindLoginForm() {
     const form = Utils.qs("#login-form");
     if (!form) return;
@@ -105,7 +67,7 @@ const Auth = (() => {
       const errorBox = Utils.qs("#register-error", form);
       const submitBtn = Utils.qs("button[type=submit]", form);
 
-      clearFieldErrors(form);
+      Utils.clearFieldErrors(form);
       if (errorBox) errorBox.hidden = true;
       submitBtn?.setAttribute("disabled", "true");
 
@@ -119,7 +81,7 @@ const Auth = (() => {
         window.location.href = "/login/?registered=1";
       } catch (err) {
         if (err.status === 400 && err.data) {
-          applyFieldErrors(form, err.data, errorBox);
+          Utils.applyFieldErrors(form, err.data, errorBox);
         } else if (errorBox) {
           errorBox.textContent = "Something went wrong. Please try again.";
           errorBox.hidden = false;
