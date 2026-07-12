@@ -1,5 +1,5 @@
-asgiref @ file:///Users/ec2-user/croot/asgiref_1771842735003/work
-Django @ file:///opt/miniconda3/conda-bld/django_1764329190147/work
+asgiref==3.11.1
+Django==5.2.8
 djangorestframework==3.17.1
 djangorestframework_simplejwt==5.5.1
 gunicorn==26.0.0
@@ -9,6 +9,6 @@ psycopg-binary==3.3.4
 psycopg-pool==3.3.1
 PyJWT==2.13.0
 python-dotenv==1.2.2
-sqlparse @ file:///Users/ec2-user/croot/sqlparse_1781176707005/work
-typing_extensions @ file:///private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_dffmcwqo6o/croot/typing_extensions_1756281471323/work
+sqlparse==0.5.5
+typing_extensions==4.15.0
 whitenoise==6.12.0
