@@ -1,0 +1,118 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Processes{% endblock %}
+
+{% block breadcrumb %}Operations{% endblock %}
+{% block page_title %}Processes{% endblock %}
+
+{% block page_content %}
+<div class="tabs">
+  <div class="tab" id="tab-btn-browse">Browse</div>
+  <div class="tab" id="tab-btn-form">Log New Process</div>
+</div>
+
+<div id="tab-browse">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Sample</th>
+          <th>Process Type</th>
+          <th>Performed By</th>
+          <th>Status</th>
+          <th>Started</th>
+          <th>Completed</th>
+          <th>Chain Step</th>
+        </tr>
+      </thead>
+      <tbody id="process-rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tab-form" class="hidden">
+  <div class="card formcard">
+    <div id="form-error" class="alert alert-danger" hidden></div>
+    <form id="process-form">
+      <div class="formgrid">
+        <div class="formfield full ss-wrap" data-field="sample">
+          <label class="flabel">Sample</label>
+          <input type="text" id="f-sample-search" placeholder="Search sample…" autocomplete="off">
+          <input type="hidden" name="sample" id="f-sample-id" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="process_type">
+          <label class="flabel">Process Type</label>
+          <select name="process_type" id="f-process-type" required></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="status">
+          <label class="flabel">Status</label>
+          <select name="status">
+            <option>PENDING</option>
+            <option>IN_PROGRESS</option>
+            <option>COMPLETED</option>
+            <option>CANCELLED</option>
+          </select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="performed_by">
+          <label class="flabel">Performed By</label>
+          <select name="performed_by" id="f-performed-by" required></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="approved_by">
+          <label class="flabel">Approved By</label>
+          <select name="approved_by" id="f-approved-by"><option value="">— None —</option></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="started_at">
+          <label class="flabel">Started At</label>
+          <input type="datetime-local" name="started_at" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="completed_at">
+          <label class="flabel">Completed At</label>
+          <input type="datetime-local" name="completed_at">
+          <span class="fhint">Optional</span>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="chain_step">
+          <label class="flabel">Chain Step</label>
+          <select name="chain_step" id="f-chain-step"><option value="">— None —</option></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield full" data-field="notes">
+          <label class="flabel">Notes</label>
+          <textarea name="notes" rows="2" placeholder="Optional notes"></textarea>
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="switch" id="split-switch"><div class="switch-knob"></div></div>
+        <div>
+          <div style="font-weight: 600; font-size: var(--text-sm);">This is a splitting process</div>
+          <div class="fhint">Reveals a repeatable sub-form to register each new child sample derived from this process.</div>
+        </div>
+      </div>
+
+      <div id="split-section" class="hidden">
+        <div id="child-rows"></div>
+        <button type="button" class="btn btn-sm" id="add-child-row" style="margin-top: var(--space-3);">+ Add Another Child Sample</button>
+      </div>
+
+      <div class="divider-line"></div>
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Save Process</button>
+        <button type="button" class="btn btn-ghost" id="cancel-form">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/processes.js' %}"></script>
+{% endblock %}

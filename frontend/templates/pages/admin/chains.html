@@ -1,0 +1,154 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Process Chains &amp; Steps{% endblock %}
+
+{% block breadcrumb %}Admin{% endblock %}
+{% block page_title %}Process Chains &amp; Steps{% endblock %}
+
+{% block page_content %}
+
+<div id="view-list">
+  <div class="actions-row" style="margin-bottom: var(--space-4);">
+    <button class="btn btn-primary" id="new-chain-btn">+ New Chain</button>
+  </div>
+  <div class="card" id="chains-rows"></div>
+</div>
+
+<div id="view-new" class="hidden">
+  <div class="card formcard">
+    <div id="new-form-error" class="alert alert-danger" hidden></div>
+    <form id="new-chain-form">
+      <div class="formgrid">
+        <div class="formfield full" data-field="name">
+          <label class="flabel">Name</label>
+          <input name="name" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="expected_total_days">
+          <label class="flabel">Expected Total Days</label>
+          <input name="expected_total_days" type="number" min="0">
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="is_active">
+          <label class="flabel">Active</label>
+          <select name="is_active">
+            <option value="true">Active</option>
+            <option value="false">Inactive</option>
+          </select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield full" data-field="description">
+          <label class="flabel">Description</label>
+          <textarea name="description" rows="2"></textarea>
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="fieldset-title">Steps</div>
+      <div id="new-chain-steps"></div>
+      <button type="button" class="btn btn-sm" id="new-add-step" style="margin-top: var(--space-3);">+ Add Step</button>
+
+      <div class="divider-line"></div>
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Create Chain</button>
+        <button type="button" class="btn btn-ghost" id="new-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="view-detail" class="hidden">
+  <div class="crumbtrail"><a href="#" id="detail-back">Process Chains</a><span>/</span><span id="detail-name"></span></div>
+
+  <div class="tabs">
+    <div class="tab" id="tab-btn-settings">Chain Settings</div>
+    <div class="tab" id="tab-btn-steps">Manage Steps</div>
+  </div>
+
+  <div id="tab-settings">
+    <div class="card formcard">
+      <div id="settings-form-error" class="alert alert-danger" hidden></div>
+      <form id="settings-form">
+        <div class="formgrid">
+          <div class="formfield full" data-field="name">
+            <label class="flabel">Name</label>
+            <input name="name" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield" data-field="expected_total_days">
+            <label class="flabel">Expected Total Days</label>
+            <input name="expected_total_days" type="number" min="0">
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield" data-field="is_active">
+            <label class="flabel">Active</label>
+            <select name="is_active">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield full" data-field="description">
+            <label class="flabel">Description</label>
+            <textarea name="description" rows="2"></textarea>
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="fhint" style="margin-top: var(--space-3);">Step order and contents are edited separately under Manage Steps.</div>
+        <div class="divider-line"></div>
+        <div class="actions-row"><button type="submit" class="btn btn-primary">Save Settings</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="tab-steps" class="hidden">
+    <div class="card" style="padding: var(--space-5);">
+      <div id="steps-error" class="alert alert-danger" hidden></div>
+      <div class="step-list" id="steps-rows"></div>
+      <button class="btn btn-sm" id="add-step-btn" style="margin-top: var(--space-4);">+ Add Step</button>
+    </div>
+
+    <div class="card formcard hidden" id="step-form-card" style="margin-top: var(--space-4);">
+      <form id="step-form">
+        <input type="hidden" name="id">
+        <div class="formgrid">
+          <div class="formfield" data-field="process_type">
+            <label class="flabel">Process Type</label>
+            <select name="process_type" required></select>
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield" data-field="sequence_order">
+            <label class="flabel">Sequence Order</label>
+            <input name="sequence_order" type="number" min="1" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield" data-field="expected_days">
+            <label class="flabel">Expected Days</label>
+            <input name="expected_days" type="number" min="0">
+            <div class="field-error"></div>
+          </div>
+          <div class="formfield" data-field="is_required">
+            <label class="flabel">Required</label>
+            <select name="is_required">
+              <option value="true">Required</option>
+              <option value="false">Optional</option>
+            </select>
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Save Step</button>
+          <button type="button" class="btn btn-ghost" id="step-cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/admin-chains.js' %}"></script>
+{% endblock %}

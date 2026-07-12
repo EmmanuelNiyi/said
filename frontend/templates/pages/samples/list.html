@@ -1,0 +1,48 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Samples{% endblock %}
+
+{% block breadcrumb %}Operations{% endblock %}
+{% block page_title %}Samples{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-primary" href="{% url 'samples-register' %}">+ Register Sample</a>
+{% endblock %}
+
+{% block page_content %}
+<div class="filter-row">
+  <input class="search-input" id="f-search" placeholder="Search sample code…">
+  <select id="f-type"><option value="">All types</option></select>
+  <select id="f-status">
+    <option value="">All statuses</option>
+    <option>RECEIVED</option>
+    <option>PROCESSING</option>
+    <option>STORED</option>
+    <option>REPORTED</option>
+    <option>DISPOSED</option>
+  </select>
+  <select id="f-location"><option value="">All locations</option></select>
+  <div class="filter-chip" id="f-behind">Behind Schedule<span id="f-behind-count"></span></div>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Sample Code</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Schedule</th>
+        <th>Current Location</th>
+        <th>Received</th>
+        <th>Parent</th>
+      </tr>
+    </thead>
+    <tbody id="samples-rows"></tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/samples-list.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Register Sample{% endblock %}
+
+{% block breadcrumb %}Samples{% endblock %}
+{% block page_title %}Register Sample{% endblock %}
+
+{% block page_content %}
+<div class="card formcard">
+  <div id="form-error" class="alert alert-danger" hidden></div>
+  <form id="register-form">
+    <div class="formgrid">
+      <div class="formfield" data-field="sample_code">
+        <label class="flabel">Sample Code</label>
+        <input name="sample_code" placeholder="e.g. GR-2024-0187" required>
+        <span class="fhint">Auto-suggested for split-derived children; enter manually for new samples.</span>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield" data-field="sample_type">
+        <label class="flabel">Sample Type</label>
+        <select name="sample_type" id="f-sample-type" required></select>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield" data-field="current_location">
+        <label class="flabel">Current Location</label>
+        <select name="current_location" id="f-location" required></select>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield" data-field="current_status">
+        <label class="flabel">Current Status</label>
+        <select name="current_status">
+          <option>RECEIVED</option>
+          <option>PROCESSING</option>
+          <option>STORED</option>
+          <option>REPORTED</option>
+          <option>DISPOSED</option>
+        </select>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield" data-field="received_at">
+        <label class="flabel">Received At</label>
+        <input type="datetime-local" name="received_at" required>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield" data-field="received_by">
+        <label class="flabel">Received By</label>
+        <select name="received_by" id="f-received-by" required></select>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield full" data-field="process_chain">
+        <label class="flabel">Process Chain (override)</label>
+        <select name="process_chain" id="f-chain">
+          <option value="">Default from sample type</option>
+        </select>
+        <div class="field-error"></div>
+      </div>
+    </div>
+
+    <div class="fieldset-title">Metadata</div>
+    <div id="metadata-editor"></div>
+
+    <div class="divider-line"></div>
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary">Register Sample</button>
+      <a class="btn btn-ghost" href="{% url 'samples-list' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/sample-register.js' %}"></script>
+{% endblock %}

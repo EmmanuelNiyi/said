@@ -1,0 +1,23 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Locations{% endblock %}
+
+{% block breadcrumb %}Operations{% endblock %}
+{% block page_title %}Locations{% endblock %}
+
+{% block page_content %}
+<div class="two-col">
+  <div class="card" style="padding: var(--space-3);">
+    <div class="section-title" style="padding: 0 var(--space-2); margin-bottom: var(--space-2);">Storage Hierarchy</div>
+    <div id="tree"></div>
+  </div>
+  <div class="card" style="padding: var(--space-5);" id="location-panel">
+    <div class="empty-state">Select a location to see samples stored there.</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/locations.js' %}"></script>
+{% endblock %}

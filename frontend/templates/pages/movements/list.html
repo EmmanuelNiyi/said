@@ -1,0 +1,84 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Movements{% endblock %}
+
+{% block breadcrumb %}Operations{% endblock %}
+{% block page_title %}Movements{% endblock %}
+
+{% block page_content %}
+<div class="tabs">
+  <div class="tab" id="tab-btn-browse">Browse</div>
+  <div class="tab" id="tab-btn-form">Log New Movement</div>
+</div>
+
+<div id="tab-browse">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Sample</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Moved By</th>
+          <th>Reason</th>
+          <th>Moved At</th>
+        </tr>
+      </thead>
+      <tbody id="movement-rows"></tbody>
+    </table>
+  </div>
+  <div class="notice info" style="margin-top: var(--space-4);">Movements are read-only once created — there are no edit or delete controls for movement history.</div>
+</div>
+
+<div id="tab-form" class="hidden">
+  <div class="card formcard">
+    <div id="form-error" class="alert alert-danger" hidden></div>
+    <form id="movement-form">
+      <div class="formgrid">
+        <div class="formfield full ss-wrap" data-field="sample">
+          <label class="flabel">Sample</label>
+          <input type="text" id="f-sample-search" placeholder="Search sample…" autocomplete="off">
+          <input type="hidden" name="sample" id="f-sample-id" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="from_location">
+          <label class="flabel">From Location</label>
+          <div class="readonly-box" id="from-location-box">Select a sample first</div>
+          <span class="fhint">Locked to the sample's current location.</span>
+        </div>
+        <div class="formfield" data-field="to_location">
+          <label class="flabel">To Location</label>
+          <select name="to_location" id="f-to-location" required></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="moved_by">
+          <label class="flabel">Moved By</label>
+          <select name="moved_by" id="f-moved-by" required></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="moved_at">
+          <label class="flabel">Moved At</label>
+          <input type="datetime-local" name="moved_at" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield full" data-field="reason">
+          <label class="flabel">Reason</label>
+          <input name="reason" placeholder="e.g. Reorganization">
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Save Movement</button>
+        <button type="button" class="btn btn-ghost" id="cancel-form">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/movements.js' %}"></script>
+{% endblock %}

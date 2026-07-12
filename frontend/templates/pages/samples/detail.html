@@ -1,0 +1,56 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Sample {{ sample_id }}{% endblock %}
+
+{% block breadcrumb %}Samples{% endblock %}
+{% block page_title %}<span id="detail-title">Sample</span>{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-secondary" href="{% url 'processes-list' %}?sample={{ sample_id }}">Log Process</a>
+  <a class="btn btn-secondary" href="{% url 'movements-list' %}?sample={{ sample_id }}">Log Movement</a>
+  <a class="btn btn-primary" href="{% url 'processes-list' %}?sample={{ sample_id }}&split=1">Split Sample</a>
+{% endblock %}
+
+{% block page_content %}
+<div class="crumbtrail"><a href="{% url 'samples-list' %}">Samples</a><span>/</span><span class="code" id="crumb-code"></span></div>
+
+<div class="card" style="padding: var(--space-5) var(--space-5) 2px; margin-bottom: var(--space-5);">
+  <dl class="kv-list" id="header-kv"></dl>
+</div>
+
+<div class="two-col">
+  <div class="flex flex-col gap-5">
+    <div class="card" style="padding: var(--space-5);">
+      <div class="section-title">Metadata</div>
+      <dl class="kv-list" id="metadata-kv"></dl>
+    </div>
+
+    <div class="card" style="padding: var(--space-5);">
+      <div class="section-title">Lineage</div>
+      <div id="lineage"></div>
+    </div>
+
+    <div class="card" style="padding: var(--space-5);">
+      <div class="section-title" id="chain-title">Process Chain Progress</div>
+      <div class="step-list" id="chain-steps"></div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card" style="padding: var(--space-5);">
+      <div class="section-title">Process Timeline</div>
+      <div id="process-timeline"></div>
+    </div>
+
+    <div class="card" style="padding: var(--space-5);">
+      <div class="section-title">Movement History</div>
+      <div id="movement-timeline"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>const SAMPLE_ID = {{ sample_id }};</script>
+<script src="{% static 'js/pages/sample-detail.js' %}"></script>
+{% endblock %}

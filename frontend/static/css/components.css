@@ -1,0 +1,308 @@
+/*
+  components.css
+  Domain-specific components introduced by the Lab Tracker screens that
+  don't fit tables.css/forms.css/buttons.css: dashboard stat cards,
+  timelines (Process/Movement history, Recent Activity), the location
+  hierarchy tree, chain-progress step lists, tabs, the splitting toggle,
+  and a handful of small one-off patterns (crumbtrail, notice, chip rows).
+*/
+
+/* ---------- Dashboard stat grid ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.stat-card { padding: var(--space-4); }
+.stat-num {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.stat-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Timeline (Process history, Movement history, Recent Activity) ---------- */
+
+.timeline {
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-4);
+  margin-left: var(--space-1);
+}
+.tl-item { position: relative; padding-bottom: var(--space-5); }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: calc(var(--space-4) * -1 - 5px);
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: 2px solid var(--color-surface);
+}
+.tl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.tl-title { font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.tl-meta { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+/* ---------- Tabs (Browse / Log New, Chain Settings / Manage Steps) ---------- */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+.tab {
+  padding: var(--space-3) var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-right: var(--space-5);
+}
+.tab.active { color: var(--color-accent-strong); border-bottom-color: var(--color-accent); }
+
+/* ---------- Chain progress step list ---------- */
+
+.step-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.step-item.done { background: var(--status-success-muted); border-color: #CDE9D2; }
+.step-item.active { background: var(--color-accent-muted); border-color: #C6D6F8; }
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-item.done .step-num { background: var(--status-success); color: #fff; }
+.step-item.active .step-num { background: var(--color-accent); color: #fff; }
+.step-name { font-weight: var(--weight-semibold); font-size: var(--text-sm); flex: 1; }
+.step-days { font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* ---------- Location hierarchy tree ---------- */
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+.tree-row:hover { background: var(--color-surface-raised); }
+.tree-row.selected { background: var(--color-accent-muted); }
+.tree-toggle {
+  width: 16px;
+  text-align: center;
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+  flex-shrink: 0;
+}
+.loctag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Schedule badge (chain-progress timing) ---------- */
+
+.sched-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.sched-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sched-on_track { color: var(--color-sched-on-track); border-color: var(--color-sched-on-track-border); background: var(--color-sched-on-track-bg); }
+.sched-on_track .sched-dot { background: var(--color-sched-on-track); }
+.sched-approaching { color: var(--color-sched-approaching); border-color: var(--color-sched-approaching-border); background: var(--color-sched-approaching-bg); }
+.sched-approaching .sched-dot { background: var(--color-sched-approaching); }
+.sched-behind { color: var(--color-sched-behind); border-color: var(--color-sched-behind-border); background: var(--color-sched-behind-bg); }
+.sched-behind .sched-dot { background: var(--color-sched-behind); }
+
+/* ---------- Splitting toggle (Log Process form) ---------- */
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin: var(--space-5) 0;
+}
+.switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-border-strong);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.switch.on { background: var(--color-accent); }
+.switch-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.switch.on .switch-knob { left: 18px; }
+
+/* ---------- Repeatable child-sample sub-form (splitting) ---------- */
+
+.child-card {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-top: var(--space-3);
+  background: var(--color-surface-raised);
+}
+.child-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Dynamic key/value editor (metadata field) ---------- */
+
+.kv-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-2); align-items: center; }
+.kv-row input { flex: 1; }
+
+/* ---------- Key/value display list (Sample metadata panel) ---------- */
+
+.kv-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); }
+.kv-pair dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.kv-pair dd { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+/* ---------- Breadcrumb trail back to a list screen ---------- */
+
+.crumbtrail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+.crumbtrail a { color: var(--color-text-muted); }
+.crumbtrail a:hover { color: var(--color-accent-strong); }
+
+/* ---------- Inline notice banner ---------- */
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--status-warning-muted);
+  border: 1px solid #F3DBAA;
+  color: var(--status-warning);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+.notice.info {
+  background: var(--color-accent-muted);
+  border-color: #C6D6F8;
+  color: var(--color-accent-strong);
+}
+
+/* ---------- Process chain row (Admin > Process Chains list) ---------- */
+
+.chainrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.chainrow:last-child { border-bottom: none; }
+.chainrow:hover { background: var(--color-surface-raised); }
+.chainname { font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.chainmeta { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ---------- Searchable select (Sample/Location picker in forms) ---------- */
+
+.ss-wrap { position: relative; }
+.ss-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+}
+.ss-option {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.ss-option:hover, .ss-option.active { background: var(--color-surface-raised); }
+.ss-empty {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+}

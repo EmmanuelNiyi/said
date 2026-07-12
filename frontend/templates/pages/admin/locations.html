@@ -1,0 +1,65 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Locations{% endblock %}
+
+{% block breadcrumb %}Admin{% endblock %}
+{% block page_title %}Locations{% endblock %}
+
+{% block page_content %}
+<div class="notice">Deleting a location with children is blocked here — remove or reassign its children first.</div>
+
+<div class="two-col">
+  <div class="card" style="padding: var(--space-3);">
+    <div class="section-title" style="padding: 0 var(--space-2); margin-bottom: var(--space-2);">Storage Hierarchy</div>
+    <div id="tree"></div>
+  </div>
+
+  <div class="card formcard" style="max-width: none;">
+    <div id="form-error" class="alert alert-danger" hidden></div>
+    <div class="section-title" id="form-heading">Add Location</div>
+    <form id="location-form">
+      <input type="hidden" name="id">
+      <div class="formgrid">
+        <div class="formfield" data-field="name">
+          <label class="flabel">Name</label>
+          <input name="name" placeholder="e.g. Shelf 6" required>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield" data-field="location_type">
+          <label class="flabel">Type</label>
+          <select name="location_type">
+            <option value="LAB">Lab</option>
+            <option value="ROOM">Room</option>
+            <option value="FREEZER">Freezer</option>
+            <option value="SHELF">Shelf</option>
+            <option value="BOX">Box</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield full" data-field="parent">
+          <label class="flabel">Parent</label>
+          <select name="parent" id="f-parent"><option value="">— None (top level) —</option></select>
+          <div class="field-error"></div>
+        </div>
+        <div class="formfield full" data-field="description">
+          <label class="flabel">Description</label>
+          <textarea name="description" rows="2"></textarea>
+          <div class="field-error"></div>
+        </div>
+      </div>
+      <div class="divider-line"></div>
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary" id="submit-btn">Create Location</button>
+        <button type="button" class="btn btn-ghost hidden" id="clear-btn">Add Another</button>
+        <button type="button" class="btn hidden" id="delete-btn" style="color: var(--color-danger); border-color: var(--color-danger-muted);">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/admin-locations.js' %}"></script>
+{% endblock %}

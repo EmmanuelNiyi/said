@@ -1,0 +1,54 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Sample Types{% endblock %}
+
+{% block breadcrumb %}Admin{% endblock %}
+{% block page_title %}Sample Types{% endblock %}
+{% block page_actions %}
+  <button class="btn btn-primary" id="add-btn">+ Add Sample Type</button>
+{% endblock %}
+
+{% block page_content %}
+<div class="table-wrap" style="margin-bottom: var(--space-5);">
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>Description</th><th>Default Process Chain</th><th></th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<div class="card formcard hidden" id="form-card">
+  <div id="form-error" class="alert alert-danger" hidden></div>
+  <form id="type-form">
+    <input type="hidden" name="id">
+    <div class="formgrid">
+      <div class="formfield full" data-field="name">
+        <label class="flabel">Name</label>
+        <input name="name" required>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield full" data-field="description">
+        <label class="flabel">Description</label>
+        <textarea name="description" rows="2"></textarea>
+        <div class="field-error"></div>
+      </div>
+      <div class="formfield full" data-field="default_process_chain">
+        <label class="flabel">Default Process Chain</label>
+        <select name="default_process_chain"><option value="">— None —</option></select>
+        <div class="field-error"></div>
+      </div>
+    </div>
+    <div class="divider-line"></div>
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="button" class="btn btn-ghost" id="cancel-btn">Cancel</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/admin-sample-types.js' %}"></script>
+{% endblock %}
